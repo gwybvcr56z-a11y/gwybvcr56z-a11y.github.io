@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gwybvcr56z-a11y.github.io/sitemap.xml

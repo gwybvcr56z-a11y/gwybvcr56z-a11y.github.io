@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>つくってみた日記｜自作ゲームを無料で遊べるサイト</title>
+<meta name="description" content="AIと一緒にひとつずつ作っている自作ゲーム・アプリの置き場です。スマホで遊べる3D街づくりゲーム「まちづくり」など、インストール不要・無料でブラウザからすぐ遊べます。">
+<link rel="canonical" href="https://gwybvcr56z-a11y.github.io/">
+<meta name="theme-color" content="#F6F8FA">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="つくってみた日記">
+<meta property="og:title" content="つくってみた日記｜自作ゲームを無料で遊べるサイト">
+<meta property="og:description" content="AIと一緒に作った自作ゲーム・アプリを、インストールなしで遊べます。">
+<meta property="og:url" content="https://gwybvcr56z-a11y.github.io/">
+<meta property="og:image" content="https://gwybvcr56z-a11y.github.io/og-image.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "つくってみた日記",
+      "url": "https://gwybvcr56z-a11y.github.io/",
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "VideoGame",
+      "name": "まちづくり",
+      "url": "https://gwybvcr56z-a11y.github.io/Machi/",
+      "image": "https://gwybvcr56z-a11y.github.io/Machi/og-image.jpg",
+      "description": "スマホで遊べる3Dの街づくりシミュレーション。道路や線路を敷き、住宅・商業・工業を育てて、災害や渋滞に対処します。",
+      "genre": "街づくりシミュレーション",
+      "gamePlatform": "Webブラウザ",
+      "applicationCategory": "Game",
+      "operatingSystem": "iOS, Android, Windows, macOS",
+      "inLanguage": "ja",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --paper: #F6F8FA;
+    --grid: #DCE5EE;
+    --ink: #1D2940;
+    --pencil: #5F6B80;
+    --marker: #FFE15A;
+    --leaf: #2C8F5A;
+    --tape: rgba(255, 225, 90, .72);
+    --hand: "Klee One", "Hiragino Maru Gothic ProN", serif;
+    --body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.8;
+    background-color: var(--paper);
+    /* 5mm方眼ノート */
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+    /* ノートの綴じ線 */
+    border-left: 2px solid #F2A7A7;
+  }
+
+  /* ヘッダー */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    font-size: 14px;
+  }
+  .top .mark { font-family: var(--hand); font-size: 17px; text-decoration: none; }
+  .top a.tt { color: var(--pencil); text-decoration: none; }
+  .top a.tt:hover { text-decoration: underline; }
+
+  /* 表紙 */
+  .cover { padding: 48px 0 40px; }
+  .cover h1 {
+    font-family: var(--hand);
+    font-weight: 600;
+    font-size: clamp(44px, 13vw, 76px);
+    line-height: 1.15;
+    letter-spacing: .02em;
+    margin: 0 0 20px;
+  }
+  .cover h1 span { display: block; }
+  .cover p { margin: 0; max-width: 30em; font-size: 17px; }
+  .cover .since {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: var(--hand);
+    font-size: 15px;
+    color: var(--pencil);
+    border-bottom: 2px solid var(--pencil);
+  }
+
+  h2 {
+    font-family: var(--hand);
+    font-weight: 600;
+    font-size: 26px;
+    margin: 56px 0 20px;
+  }
+
+  /* 作品：ノートに貼った写真 */
+  .work { margin: 0 0 32px; }
+  .snap {
+    position: relative;
+    display: block;
+    margin: 8px 6px 28px;
+    padding: 10px 10px 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(29,41,64,.18), 0 8px 20px -10px rgba(29,41,64,.35);
+    transform: rotate(-1.6deg);
+  }
+  .snap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    background: var(--grid);
+  }
+  .snap::before, .snap::after {
+    content: "";
+    position: absolute;
+    width: 88px; height: 26px;
+    background: var(--tape);
+  }
+  .snap::before { top: -12px; left: -18px; transform: rotate(-32deg); }
+  .snap::after  { bottom: -10px; right: -18px; transform: rotate(-28deg); }
+
+  .work h3 {
+    font-family: var(--hand);
+    font-weight: 600;
+    font-size: 30px;
+    margin: 0 0 6px;
+  }
+  .work .kind { margin: 0 0 12px; color: var(--pencil); font-size: 14px; }
+  .work .about { margin: 0 0 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 32px;
+    border-radius: 999px;
+    background: var(--leaf);
+    color: #fff;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    box-shadow: 0 3px 0 #1E6A42;
+  }
+  .play:active { transform: translateY(2px); box-shadow: 0 1px 0 #1E6A42; }
+  .older { font-size: 15px; }
+  .tip {
+    margin: 20px 0 0;
+    padding: 12px 14px;
+    background: rgba(255,255,255,.75);
+    border-left: 4px solid var(--marker);
+    font-size: 14px;
+  }
+
+  /* 次の作品（空き枠） */
+  .next {
+    margin: 40px 0 0;
+    padding: 24px 20px;
+    border: 2px dashed var(--pencil);
+    border-radius: 10px;
+    background: rgba(255,255,255,.55);
+  }
+  .next p { margin: 0 0 8px; }
+  .next .lead { font-family: var(--hand); font-size: 20px; }
+
+  /* 日記（日付順） */
+  .log { list-style: none; margin: 0; padding: 0; }
+  .log li {
+    display: grid;
+    grid-template-columns: 6.5em 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--grid);
+  }
+  .log time {
+    font-family: var(--hand);
+    font-size: 15px;
+    color: var(--pencil);
+    padding-top: 1px;
+  }
+  .log p { margin: 0; }
+
+  footer {
+    margin-top: 64px;
+    font-size: 13px;
+    color: var(--pencil);
+  }
+  footer p { margin: 0 0 6px; }
+
+  @media (min-width: 720px) {
+    .page { padding-left: 40px; padding-right: 40px; }
+    .cover { padding-top: 72px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .snap { transition: transform .25s ease; }
+    .snap:hover { transform: rotate(0deg); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <a class="mark" href="./">つくってみた日記</a>
+    <a class="tt" href="https://www.tiktok.com/@tsukuttemita_diary" target="_blank" rel="noopener">TikTokで制作過程を見る</a>
+  </header>
+
+  <main>
+    <section class="cover">
+      <h1><span>つくって</span><span>みた日記</span></h1>
+      <p>AIと一緒に、ゲームやアプリをひとつずつ作っています。作ったものはここに置いていくので、インストールなしでそのまま遊べます。</p>
+      <span class="since">2026年12月から</span>
+    </section>
+
+    <section aria-labelledby="works">
+      <h2 id="works">作ったもの</h2>
+
+      <!-- 作品を増やすときは、この <article> をまるごとコピーして中身を書き換える -->
+      <article class="work">
+        <a class="snap" href="Machi/" aria-label="まちづくりを遊ぶ">
+          <img src="Machi/og-image.jpg" alt="3Dで作られた街の画面。道路と建物が並んでいる" width="1200" height="630" loading="lazy">
+        </a>
+        <h3>まちづくり</h3>
+        <p class="kind">3D街づくりシミュレーション｜スマホ・PC対応｜無料</p>
+        <p class="about">道路や線路を敷いて、住宅・商業・工業のエリアを育てていく街づくりゲームです。災害や渋滞にも対処しながら、自分だけの街を大きくしていきます。</p>
+        <div class="actions">
+          <a class="play" href="Machi/">まちづくりを遊ぶ</a>
+          <a class="older" href="Machi/day3/">3日目の版（v0.3）を遊ぶ</a>
+        </div>
+        <p class="tip">iPhoneはSafariの共有ボタンから「ホーム画面に追加」すると、アプリのように全画面で遊べます。セーブデータは自分の端末に保存されます。</p>
+      </article>
+
+      <div class="next">
+        <p class="lead">次の作品を作っています</p>
+        <p>作ってほしいものや追加してほしい機能は、TikTokのコメントで教えてください。</p>
+        <a href="https://www.tiktok.com/@tsukuttemita_diary" target="_blank" rel="noopener">@tsukuttemita_diary にコメントする</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="diary">
+      <h2 id="diary">日記</h2>
+      <!-- 新しい日記は一番上に追加する -->
+      <ol class="log" reversed>
+        <li><time datetime="2026-12-14">12月14日</time><p>作品置き場としてこのサイトを作りました。</p></li>
+        <li><time datetime="2026-12-08">12月8日</time><p>「まちづくり」をネットに公開しました。</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>ゲームのセーブデータは遊んでいる人の端末（ブラウザ）の中だけに保存され、外部には送信されません。</p>
+    <p>© 2026 つくってみた日記</p>
+  </footer>
+
+</div>
+</body>
+</html>
