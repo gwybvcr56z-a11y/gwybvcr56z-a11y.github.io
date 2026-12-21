@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gwybvcr56z-a11y.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://gwybvcr56z-a11y.github.io/Machi/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://gwybvcr56z-a11y.github.io/Machi/day3/</loc>
@@ -35,5 +35,9 @@
   <url>
     <loc>https://gwybvcr56z-a11y.github.io/machi-days/day11/</loc>
     <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://gwybvcr56z-a11y.github.io/machi-days/day12/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
