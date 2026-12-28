@@ -16,9 +16,9 @@ URL：https://gwybvcr56z-a11y.github.io/
 
 ## 作品を追加するとき
 1. 作品用のリポジトリを作って GitHub Pages を有効にする（例：`https://gwybvcr56z-a11y.github.io/作品名/`）
-2. index.html の `<article class="work">` をまるごとコピーし、名前・説明・リンク・画像を書き換える
+2. index.html の「まちづくり」の `<section>` をまねて、名前・説明・リンク・画像を書き換えた `<section>` を足す
 3. sitemap.xml に作品のURLを1行追加する
-4. 日記に1行追加する（新しいものを一番上に）
+4. 「日ごとの版」（`<ol class="log">`）の一番上に `<li>` を1つ足す（N日目・日付・版・追加したもの・コメント・その日の版へのリンク）
 
 ## Google検索に載せる
 1. Google Search Console（https://search.google.com/search-console）を開く

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>つくってみた日記｜自作ゲームを無料で遊べるサイト</title>
-<meta name="description" content="AIと一緒にひとつずつ作っている自作ゲーム・アプリの置き場です。スマホで遊べる3D街づくりゲーム「まちづくり」など、インストール不要・無料でブラウザからすぐ遊べます。">
+<meta name="description" content="TikTok「つくってみた日記」で1日に1つずつ作り足している自作ゲームの置き場。3Dの街づくりゲーム「まちづくり」を、スマホやPCのブラウザで無料で遊べます。日ごとの版も残しています。">
 <link rel="canonical" href="https://gwybvcr56z-a11y.github.io/">
-<meta name="theme-color" content="#F6F8FA">
+<meta name="theme-color" content="#F7F6F2">
 <meta name="google-site-verification" content="UhRlst4D-fcOXip23fHHvW1AHZ0nqvNvKOEvpmufHRA" />
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="つくってみた日記">
 <meta property="og:title" content="つくってみた日記｜自作ゲームを無料で遊べるサイト">
-<meta property="og:description" content="AIと一緒に作った自作ゲーム・アプリを、インストールなしで遊べます。">
+<meta property="og:description" content="1日に1つずつ作り足している自作ゲーム「まちづくり」を、ブラウザで無料で遊べます。">
 <meta property="og:url" content="https://gwybvcr56z-a11y.github.io/">
 <meta property="og:image" content="https://gwybvcr56z-a11y.github.io/og-image.png">
 <meta property="og:locale" content="ja_JP">
@@ -40,7 +40,7 @@
       "name": "まちづくり",
       "url": "https://gwybvcr56z-a11y.github.io/Machi/",
       "image": "https://gwybvcr56z-a11y.github.io/Machi/og-image.jpg",
-      "description": "スマホで遊べる3Dの街づくりシミュレーション。道路や線路を敷き、住宅・商業・工業を育てて、災害や渋滞に対処します。",
+      "description": "スマホとPCのブラウザで遊べる3Dの街づくりゲーム。道路と線路を引いて、住宅・お店・工場の区画を置いていきます。",
       "genre": "街づくりシミュレーション",
       "gamePlatform": "Webブラウザ",
       "applicationCategory": "Game",
@@ -54,13 +54,11 @@
 
 <style>
   :root {
-    --paper: #F6F8FA;
-    --grid: #DCE5EE;
-    --ink: #1D2940;
-    --pencil: #5F6B80;
-    --marker: #FFE15A;
-    --leaf: #2C8F5A;
-    --tape: rgba(255, 225, 90, .72);
+    --paper: #F7F6F2;
+    --line: #E2DFD6;
+    --ink: #1F2633;
+    --sub: #626B78;
+    --leaf: #24804F;
     --hand: "Klee One", "Hiragino Maru Gothic ProN", serif;
     --body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
   }
@@ -69,173 +67,60 @@
   body {
     margin: 0;
     color: var(--ink);
+    background: var(--paper);
     font-family: var(--body);
     font-size: 16px;
     line-height: 1.8;
-    background-color: var(--paper);
-    /* 5mm方眼ノート */
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 20px 20px;
   }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  .page {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 20px 64px;
-    /* ノートの綴じ線 */
-    border-left: 2px solid #F2A7A7;
-  }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  .page { max-width: 640px; margin: 0 auto; padding: 0 20px 56px; }
 
-  /* ヘッダー */
   .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 0;
-    font-size: 14px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 18px 0; font-size: 14px;
   }
   .top .mark { font-family: var(--hand); font-size: 17px; text-decoration: none; }
-  .top a.tt { color: var(--pencil); text-decoration: none; }
-  .top a.tt:hover { text-decoration: underline; }
+  .top .tt { color: var(--sub); }
 
-  /* 表紙 */
-  .cover { padding: 48px 0 40px; }
-  .cover h1 {
-    font-family: var(--hand);
-    font-weight: 600;
-    font-size: clamp(44px, 13vw, 76px);
-    line-height: 1.15;
-    letter-spacing: .02em;
-    margin: 0 0 20px;
+  .intro { padding: 28px 0 8px; }
+  .intro h1 {
+    font-family: var(--hand); font-weight: 600;
+    font-size: 34px; line-height: 1.3; margin: 0 0 12px;
   }
-  .cover h1 span { display: block; }
-  .cover p { margin: 0; max-width: 30em; font-size: 17px; }
-  .cover .since {
-    display: inline-block;
-    margin-top: 24px;
-    font-family: var(--hand);
-    font-size: 15px;
-    color: var(--pencil);
-    border-bottom: 2px solid var(--pencil);
-  }
+  .intro p { margin: 0; }
 
-  h2 {
-    font-family: var(--hand);
-    font-weight: 600;
-    font-size: 26px;
-    margin: 56px 0 20px;
-  }
+  h2 { font-family: var(--hand); font-weight: 600; font-size: 24px; margin: 48px 0 14px; }
 
-  /* 作品：ノートに貼った写真 */
-  .work { margin: 0 0 32px; }
-  .snap {
-    position: relative;
-    display: block;
-    margin: 8px 6px 28px;
-    padding: 10px 10px 12px;
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(29,41,64,.18), 0 8px 20px -10px rgba(29,41,64,.35);
-    transform: rotate(-1.6deg);
-  }
-  .snap img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1200 / 630;
-    object-fit: cover;
-    background: var(--grid);
-  }
-  .snap::before, .snap::after {
-    content: "";
-    position: absolute;
-    width: 88px; height: 26px;
-    background: var(--tape);
-  }
-  .snap::before { top: -12px; left: -18px; transform: rotate(-32deg); }
-  .snap::after  { bottom: -10px; right: -18px; transform: rotate(-28deg); }
-
-  .work h3 {
-    font-family: var(--hand);
-    font-weight: 600;
-    font-size: 30px;
-    margin: 0 0 6px;
-  }
-  .work .kind { margin: 0 0 12px; color: var(--pencil); font-size: 14px; }
-  .work .about { margin: 0 0 20px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .shot { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+  .kind { margin: 12px 0 8px; color: var(--sub); font-size: 14px; }
+  .about { margin: 0 0 18px; }
   .play {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 52px;
-    padding: 0 32px;
-    border-radius: 999px;
-    background: var(--leaf);
-    color: #fff;
-    font-weight: 700;
-    font-size: 17px;
-    text-decoration: none;
-    box-shadow: 0 3px 0 #1E6A42;
+    display: inline-block; padding: 13px 28px; border-radius: 8px;
+    background: var(--leaf); color: #fff; font-weight: 700; text-decoration: none;
   }
-  .play:active { transform: translateY(2px); box-shadow: 0 1px 0 #1E6A42; }
-  .older { font-size: 15px; }
-  .tip {
-    margin: 20px 0 0;
-    padding: 12px 14px;
-    background: rgba(255,255,255,.75);
-    border-left: 4px solid var(--marker);
-    font-size: 14px;
-  }
+  .play:hover { background: #1C6A41; }
+  .tip { margin: 14px 0 0; color: var(--sub); font-size: 14px; }
 
-  /* 次の作品（空き枠） */
-  .next {
-    margin: 40px 0 0;
-    padding: 24px 20px;
-    border: 2px dashed var(--pencil);
-    border-radius: 10px;
-    background: rgba(255,255,255,.55);
-  }
-  .next p { margin: 0 0 8px; }
-  .next .lead { font-family: var(--hand); font-size: 20px; }
-
-  /* 日記（日付順） */
-  .log { list-style: none; margin: 0; padding: 0; }
+  .log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .log li {
-    display: grid;
-    grid-template-columns: 6.5em 1fr;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--grid);
+    display: grid; grid-template-columns: 4.6em 1fr; gap: 0 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
   }
-  .log time {
-    font-family: var(--hand);
-    font-size: 15px;
-    color: var(--pencil);
-    padding-top: 1px;
-  }
-  .log p { margin: 0; }
+  .log .day { font-family: var(--hand); font-weight: 600; font-size: 17px; line-height: 1.5; }
+  .log .day time, .log .day .v { display: block; font-family: var(--body); font-weight: 400; font-size: 12px; color: var(--sub); }
+  .log h3 { margin: 0; font-size: 16px; line-height: 1.6; }
+  .log p { margin: 2px 0 0; font-size: 15px; }
+  .log .from { color: var(--sub); font-size: 13px; }
+  .log a { font-size: 14px; }
 
-  footer {
-    margin-top: 64px;
-    font-size: 13px;
-    color: var(--pencil);
-  }
+  footer { margin-top: 48px; font-size: 13px; color: var(--sub); }
   footer p { margin: 0 0 6px; }
 
   @media (min-width: 720px) {
-    .page { padding-left: 40px; padding-right: 40px; }
-    .cover { padding-top: 72px; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .snap { transition: transform .25s ease; }
-    .snap:hover { transform: rotate(0deg); }
+    .intro { padding-top: 48px; }
+    .intro h1 { font-size: 40px; }
   }
 </style>
 </head>
@@ -244,79 +129,51 @@
 
   <header class="top">
     <a class="mark" href="./">つくってみた日記</a>
-    <a class="tt" href="https://www.tiktok.com/@tsukuttemita_diary" target="_blank" rel="noopener">TikTokで制作過程を見る</a>
+    <a class="tt" href="https://www.tiktok.com/@tsukuttemita_diary" target="_blank" rel="noopener">TikTok</a>
   </header>
 
   <main>
-    <section class="cover">
-      <h1><span>つくって</span><span>みた日記</span></h1>
-      <p>AIと一緒に、ゲームやアプリをひとつずつ作っています。作ったものはここに置いていくので、インストールなしでそのまま遊べます。</p>
-      <span class="since">2026年12月から</span>
+    <section class="intro">
+      <h1>つくってみた日記</h1>
+      <p>TikTokで、ゲームを1日に1つずつ作り足している記録です。いまは街づくりゲーム「まちづくり」を、前の日の動画でいいねが一番多かったコメントを足しながら育てています。</p>
     </section>
 
     <section aria-labelledby="works">
-      <h2 id="works">作ったもの</h2>
-
-      <!-- 作品を増やすときは、この <article> をまるごとコピーして中身を書き換える -->
-      <article class="work">
-        <a class="snap" href="Machi/" aria-label="まちづくりを遊ぶ">
-          <img src="Machi/og-image.jpg" alt="3Dで作られた街の画面。道路と建物が並んでいる" width="1200" height="630" loading="lazy">
-        </a>
-        <h3>まちづくり</h3>
-        <p class="kind">3D街づくりシミュレーション｜スマホ・PC対応｜無料</p>
-        <p class="about">道路や線路を敷いて、住宅・商業・工業のエリアを育てていく街づくりゲームです。災害や渋滞にも対処しながら、自分だけの街を大きくしていきます。</p>
-        <div class="actions">
-          <a class="play" href="Machi/">まちづくりを遊ぶ</a>
-          <a class="older" href="Machi/day3/">3日目の版（v0.3）を遊ぶ</a>
-          <a class="older" href="machi-days/day6/">6日目の版（v1.1）を遊ぶ</a>
-          <a class="older" href="machi-days/day7/">7日目の版（v1.2）を遊ぶ</a>
-          <a class="older" href="machi-days/day8/">8日目の版（v1.3）を遊ぶ</a>
-          <a class="older" href="machi-days/day9/">9日目の版（v1.4）を遊ぶ</a>
-          <a class="older" href="machi-days/day10/">10日目の版（v1.5）を遊ぶ</a>
-          <a class="older" href="machi-days/day11/">11日目の版（v1.6）を遊ぶ</a>
-          <a class="older" href="machi-days/day12/">12日目の版（v1.7）を遊ぶ</a>
-          <a class="older" href="machi-days/day13/">13日目の版（v1.8）を遊ぶ</a>
-          <a class="older" href="machi-days/day14/">14日目の版（v1.9）を遊ぶ</a>
-          <a class="older" href="machi-days/day15/">15日目の版（v2.0）を遊ぶ</a>
-          <a class="older" href="machi-days/day16/">16日目の版（v2.1）を遊ぶ</a>
-          <a class="older" href="machi-days/day17/">17日目の版（v2.2）を遊ぶ</a>
-          <a class="older" href="machi-days/day18/">18日目の版（v2.3）を遊ぶ</a>
-        </div>
-        <p class="tip">iPhoneはSafariの共有ボタンから「ホーム画面に追加」すると、アプリのように全画面で遊べます。セーブデータは自分の端末に保存されます。</p>
-      </article>
-
-      <div class="next">
-        <p class="lead">次の作品を作っています</p>
-        <p>作ってほしいものや追加してほしい機能は、TikTokのコメントで教えてください。</p>
-        <a href="https://www.tiktok.com/@tsukuttemita_diary" target="_blank" rel="noopener">@tsukuttemita_diary にコメントする</a>
-      </div>
+      <h2 id="works">まちづくり</h2>
+      <a class="shot" href="Machi/" aria-label="まちづくりを遊ぶ">
+        <img src="Machi/og-image.jpg" alt="まちづくりのゲーム画面。道路と建物が並ぶ3Dの街" width="1200" height="630" loading="lazy">
+      </a>
+      <p class="kind">3Dの街づくり・スマホとPCのブラウザで遊べます・無料</p>
+      <p class="about">道路と線路を引いて、住宅・お店・工場の区画を置いていきます。電車、踏切、サーキット、ガソリンスタンドまで、毎日少しずつ増えています。</p>
+      <a class="play" href="Machi/">最新版で遊ぶ</a>
+      <p class="tip">iPhoneはSafariの共有ボタンから「ホーム画面に追加」すると全画面で遊べます。</p>
     </section>
 
     <section aria-labelledby="diary">
-      <h2 id="diary">日記</h2>
-      <!-- 新しい日記は一番上に追加する -->
+      <h2 id="diary">日ごとの版</h2>
+      <!-- 新しい日は、この下の一番上に <li> を1つ追加する。その日の版は machi-days/dayN/ -->
       <ol class="log" reversed>
-        <li><time datetime="2026-12-27">12月27日</time><p>TikTokのコメント「次はガソリンスタンドをお願いします（近くにないとガス欠の車で渋滞するとか）」に応えて、「まちづくり」の18日目の版（v2.3）を置きました。「区画」タブに「ガソリンスタンド」を追加（道路のとなりに建てます）：街を走る車に燃料ができ、少なくなると近くのガソリンスタンドに立ち寄って給油します。ガソリンスタンドから遠い道路では、ガス欠の車が止まってハザードを点滅させ、後ろの車が渋滞します。ガソリンスタンドの半径8マスは渋滞が起きにくくなり、給油の売上も入ります。本編にも反映しています。</p></li>
-        <li><time datetime="2026-12-26">12月26日</time><p>TikTokのコメント「サーキットはどうですか！」に応えて、「まちづくり」の17日目の版（v2.2）を置きました。「観光」タブに「サーキット」を追加：レースカーがコースを周回し、観光収入と雇用を生みます。サーキットをタップして「レースを見る」を押すと、8台のマシンが追い抜きながら順位を争うレースを観戦できます。ときどき「グランプリ」が開かれ、観客が集まって大きな収入が入ります。さらに「レースをする」で自分の赤い車を運転して3周のレースに挑戦でき（◀▶で曲がる・ブレーキ）、ゴールすると順位とタイムが出ます。サーキットは月日がたつとオーバル→テクニカル→立体交差のある国際サーキットへレベルアップします。本編にも反映しています。</p></li>
-        <li><time datetime="2026-12-25">12月25日</time><p>「まちづくり」の16日目の版（v2.1）を置きました。踏切の続きとして「陸橋」と「アンダーパス」を追加：踏切をタップして「陸橋にする」なら道路が線路の上をまたぎ、「アンダーパスにする」なら線路の下をくぐる立体交差になります。電車が来ても車は待たずに通れるので、踏切の渋滞が消えます。本編にも反映しています。</p></li>
-        <li><time datetime="2026-12-23">12月23日</time><p>TikTokのコメント「電車があるなら踏切作ろう」に応えて、「まちづくり」の15日目の版（v2.0）を置きました。線路と道路が交わるところには警報機つきの踏切が自動でできます。駅とターミナル駅は高架の上にも建てられ、駅舎・改札は高架の下にできます。</p></li>
-        <li><time datetime="2026-12-23">12月23日</time><p>TikTokのコメント「大きい駅を作ってください。内装はないそうですか？」に応えて、「まちづくり」の14日目の版（v1.9）を置きました。ターミナル駅を東京駅のような赤れんがの駅舎（両端にドーム）にして、まっすぐな線路の上に建てると前後の線路まで伸びる3マス・ホーム2面2線の駅になります。駅をタップすると「駅の中を見る」で、外観と同じ並びの改札・ホーム・線路と、駅を通り抜ける電車が見られます。あわせて、線路と道路が交わるところには踏切が必要になり（自動で設置）、駅とターミナル駅を高架の上にも建てられるようにしました。</p></li>
-        <li><time datetime="2026-12-22">12月22日</time><p>「まちづくり」の13日目の版（v1.8）を置きました。台本どおり「山にしか建てられない建物」を追加：棚田・展望台・温泉旅館・スキー場は斜面専用で、土地を広げるとゴルフ場・遊園地・動物園・宇宙センターが解放されます。</p></li>
-        <li><time datetime="2026-12-21">12月21日</time><p>TikTokのコメント「穀物倉庫建てよう！中に落ちて消防士に助けられる人もセットw」に応えて「穀物倉庫」を追加しました。まわりの畑の秋の収穫が1.5倍になり、ときどき人が中に落ちて消防隊が救助に来ます。本編と12日目の版に反映しています。</p></li>
-        <li><time datetime="2026-12-19">12月19日</time><p>TikTokのコメント「畑とか作ったり！」に応えて「畑」を追加しました。季節で作物が育ち、秋に収穫の収入が入ります。本編と11日目の版に反映しています。</p></li>
-        <li><time datetime="2026-12-19">12月19日</time><p>TikTokのコメントで教えてもらった「線路の位置のズレ」を直しました（高架の段差をなくし、駅をまっすぐな線路の上に建てられるように）。本編と10日目の版に反映しています。</p></li>
-        <li><time datetime="2026-12-19">12月19日</time><p>「まちづくり」の9日目の版（v1.4：電車が走る。線路・高架・地下鉄・新幹線と駅）を置きました。</p></li>
-        <li><time datetime="2026-12-17">12月17日</time><p>「まちづくり」の8日目の版（v1.3：道路がなめらかにカーブ、斜めの道路）を置きました。</p></li>
-        <li><time datetime="2026-12-15">12月15日</time><p>「まちづくり」の7日目の版（v1.2：整地できる場所を色で表示）を置きました。</p></li>
-        <li><time datetime="2026-12-14">12月14日</time><p>「まちづくり」の6日目の版（v1.1：タッチのずれ修正・画質アップ・整地）を置きました。</p></li>
-        <li><time datetime="2026-12-14">12月14日</time><p>作品置き場としてこのサイトを作りました。</p></li>
-        <li><time datetime="2026-12-08">12月8日</time><p>「まちづくり」をネットに公開しました。</p></li>
+        <li><div class="day">18日目<time datetime="2026-12-27">12月27日</time><span class="v">v2.3</span></div><div><h3>ガソリンスタンド</h3><p>車に燃料ができて、減ると近くのスタンドで給油します。近くにないと、ガス欠の車が止まって後ろが渋滞します。</p><p class="from">コメント「次はガソリンスタンドをお願いします（近くにないとガス欠の車で渋滞するとか）」</p><a href="machi-days/day18/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">17日目<time datetime="2026-12-26">12月26日</time><span class="v">v2.2</span></div><div><h3>サーキット</h3><p>8台のレースを観戦できるほか、自分の車で3周走れます。月日がたつとコースが大きくなります。</p><p class="from">コメント「サーキットはどうですか！」</p><a href="machi-days/day17/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">16日目<time datetime="2026-12-25">12月25日</time><span class="v">v2.1</span></div><div><h3>陸橋とアンダーパス</h3><p>踏切を立体交差にすると、電車が来ても車が待たずに通れます。</p><a href="machi-days/day16/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">15日目<time datetime="2026-12-23">12月23日</time><span class="v">v2.0</span></div><div><h3>踏切と高架駅</h3><p>線路と道路が交わるところに踏切ができ、駅を高架の上にも建てられます。</p><p class="from">コメント「電車があるなら踏切作ろう」</p><a href="machi-days/day15/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">14日目<time datetime="2026-12-23">12月23日</time><span class="v">v1.9</span></div><div><h3>大きい駅と駅の中</h3><p>東京駅のような赤れんがの、3マスある駅です。タップすると、改札やホームを人が歩く様子が見られます。</p><p class="from">コメント「大きい駅を作ってください。内装はないそうですか？」</p><a href="machi-days/day14/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">13日目<time datetime="2026-12-22">12月22日</time><span class="v">v1.8</span></div><div><h3>山にしか建てられない建物</h3><p>棚田・展望台・温泉旅館・スキー場。土地を広げると、ゴルフ場・遊園地・動物園・宇宙センターも建てられます。</p><a href="machi-days/day13/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">12日目<time datetime="2026-12-21">12月21日</time><span class="v">v1.7</span></div><div><h3>穀物倉庫</h3><p>まわりの畑の収穫が1.5倍に。ときどき人が中に落ちて、消防隊が助けに来ます。</p><p class="from">コメント「穀物倉庫建てよう！中に落ちて消防士に助けられる人もセットw」</p><a href="machi-days/day12/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">11日目<time datetime="2026-12-19">12月19日</time><span class="v">v1.6</span></div><div><h3>畑</h3><p>季節で作物が育ち、秋に収穫の収入が入ります。</p><p class="from">コメント「畑とか作ったり！」</p><a href="machi-days/day11/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">10日目<time datetime="2026-12-19">12月19日</time><span class="v">v1.5</span></div><div><h3>線路のズレを直した</h3><p>高架の段差をなくし、駅をまっすぐな線路の上に建てられるようにしました。コメントで教えてもらったズレです。</p><a href="machi-days/day10/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">9日目<time datetime="2026-12-19">12月19日</time><span class="v">v1.4</span></div><div><h3>電車</h3><p>線路（地上・高架・地下鉄・新幹線）と駅。</p><a href="machi-days/day9/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">8日目<time datetime="2026-12-17">12月17日</time><span class="v">v1.3</span></div><div><h3>カーブと斜めの道路</h3><a href="machi-days/day8/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">7日目<time datetime="2026-12-15">12月15日</time><span class="v">v1.2</span></div><div><h3>整地できる場所を色で表示</h3><a href="machi-days/day7/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">6日目<time datetime="2026-12-14">12月14日</time><span class="v">v1.1</span></div><div><h3>タッチのずれを直し、画質を上げ、整地を追加</h3><p>同じ日に、このサイトを作りました。</p><a href="machi-days/day6/">この日の版で遊ぶ</a></div></li>
+        <li><div class="day">3日目<time datetime="2026-12-08">12月8日</time><span class="v">v0.3</span></div><div><h3>ネットに公開</h3><a href="Machi/day3/">この日の版で遊ぶ</a></div></li>
       </ol>
     </section>
   </main>
 
   <footer>
-    <p>ゲームのセーブデータは遊んでいる人の端末（ブラウザ）の中だけに保存され、外部には送信されません。</p>
+    <p>足してほしいものは<a href="https://www.tiktok.com/@tsukuttemita_diary" target="_blank" rel="noopener">TikTok（@tsukuttemita_diary）</a>のコメントへ。</p>
+    <p>セーブデータは遊んでいる端末のブラウザの中だけに保存され、外には送られません。</p>
     <p>© 2026 つくってみた日記</p>
   </footer>
 
